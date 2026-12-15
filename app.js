@@ -5,7 +5,23 @@ function toggleMenu(open) {
   menu.setAttribute('aria-expanded', String(open))
 }
 menu.onclick = () => toggleMenu(links.classList.contains('hidden'))
-links.onclick = () => toggleMenu(false)
+links.onclick = event => {
+  if (event.target.closest('a')) toggleMenu(false)
+}
+
+const theme = document.querySelector('#theme')
+const logo = document.querySelector('.hero-title img')
+const lightLogo = logo.getAttribute('src')
+function setTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  theme.setAttribute('aria-checked', String(dark))
+  logo.src = dark ? logo.dataset.dark : lightLogo
+}
+setTheme(document.documentElement.dataset.theme === 'dark')
+theme.onclick = () => {
+  setTheme(document.documentElement.dataset.theme !== 'dark')
+  try { localStorage.setItem('rcu-theme', document.documentElement.dataset.theme) } catch {}
+}
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') toggleMenu(false)
 })

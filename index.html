@@ -5,6 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Taller RCU | Chapa y Pintura</title>
+<script>
+try {
+  if (localStorage.getItem('rcu-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+} catch {}
+</script>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
 </head>
@@ -14,6 +19,13 @@
 <button id="menu" class="min-[960px]:hidden cursor-pointer" aria-expanded="false" aria-controls="links">Menú ☰</button>
 <div id="links" class="hidden min-[960px]:flex items-center gap-[3vw]">
 <a href="#quienes">Quiénes somos</a><a href="#sobre">Qué hacemos</a><a href="#galeria">Galería</a><a class="btn" href="#contacto">Contacto ↗</a>
+<button id="theme" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro">
+  <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+  </svg>
+  <span aria-hidden="true"></span>
+  <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11"/></svg>
+</button>
 </div>
 </nav>
 <div class="hero flex justify-center min-[960px]:justify-start min-[960px]:items-center text-center text-paper">
@@ -22,7 +34,7 @@
 <p class="label mt-3">Taller de</p>
 <div class="hero-title">
 <h1>Chapa<br>y pintura</h1>
-<img src="15.png" alt="RCU Taller">
+<img src="15.png" data-dark="20.png" width="1774" height="887" alt="RCU Taller">
 </div>
 <p class="text-xl min-[960px]:text-2xl">Amor por los Volkswagen clásicos.<br>Restauraciones en general.<br>Años de experiencia.</p>
 <a href="#galeria" class="btn mt-7">Ver trabajos <span aria-hidden="true">↓</span></a>
@@ -63,7 +75,7 @@
 </div></article></section>
 <section id="contacto" class="text-center">
 <div class="stars" aria-hidden="true">★</div><h2>Contacto</h2>
-<article><p><i>Roberto Univaso</i><br>Responsable del taller<br><b>095 123 123<b></b></br></p>
+<article><p><i>Roberto Univaso</i><br>Responsable del taller<br><b>095 753 901<b></b></br></p>
 <p class="label my-6">Calle 34, entre 39 y 60 · Pinamar, Uruguay</p>
 <a class="btn" href="mailto:consultastallerrcu@gmail.com">consultastallerrcu@gmail.com ↗</a></article>
 </section></main>
