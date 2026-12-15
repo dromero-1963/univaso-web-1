@@ -50,8 +50,12 @@ function smoothProgress(value) {
 
 function updateScrollEffects() {
   frame = 0
-  if (reducedMotion.matches) return
   const height = innerHeight
+  // Keep the floating card above the map, even with animations disabled.
+  const clearance = Math.max(0, height - mapPanel.getBoundingClientRect().top + 16)
+  quote.style.setProperty('--map-clearance', clearance + 'px')
+  quote.classList.toggle('above-map', clearance > 0)
+  if (reducedMotion.matches) return
   const maxScroll = document.documentElement.scrollHeight - height
   const scroll = Math.max(0, scrollY)
   // Top-aligned scaling keeps these measurements independent of the animation.
@@ -64,14 +68,62 @@ function updateScrollEffects() {
 
   header.style.setProperty('--fade', 1 - smoothProgress(scroll / Math.max(1, tops[0] - height * 0.2)))
   blocks.forEach((block, i) => block.style.setProperty('--zoom', scales[i]))
+  if (!quote.inert) {
+    const current = Math.min(scroll, maxScroll)
+    const contactEntry = tops[contactIndex] - height
+    if (current < lastQuoteScroll) {
+      lift = Math.min(1, lift + (lastQuoteScroll - current) / (height * 0.85))
+    } else if (current > contactEntry && current > lastQuoteScroll) {
+      // Only count downward travel while Contacto is on screen.
+      const distance = current - Math.max(lastQuoteScroll, contactEntry)
+      const range = Math.min(height * 0.85, maxScroll - contactEntry)
+      lift = Math.max(0, lift - distance / range)
+    }
+    lastQuoteScroll = current
+    quote.style.setProperty('--lift', smoothProgress(lift))
+  }
 }
 
 function scheduleScrollEffects() {
-  if (!frame && !reducedMotion.matches) frame = requestAnimationFrame(updateScrollEffects)
+  if (!frame) frame = requestAnimationFrame(updateScrollEffects)
 }
 window.addEventListener('scroll', scheduleScrollEffects, { passive: true })
 window.addEventListener('resize', scheduleScrollEffects)
 reducedMotion.addEventListener('change', scheduleScrollEffects)
 const layoutObserver = new ResizeObserver(scheduleScrollEffects)
 for (const element of [header, ...blocks]) layoutObserver.observe(element)
+const quote = document.querySelector('#cotizacion')
+const mapPanel = document.querySelector('#ubicacion')
+const cardObserver = new ResizeObserver(() => {
+  mapPanel.style.setProperty('--card-height', quote.getBoundingClientRect().height + 'px')
+})
+cardObserver.observe(quote, { box: 'border-box' })
+const contactIndex = blocks.indexOf(document.querySelector('#contacto'))
+let lift = 0
+let lastQuoteScroll = 0
 updateScrollEffects()
+quote.append(document.querySelector('footer .social').cloneNode(true))
+const contactHeading = document.querySelector('#contacto h2')
+const footer = document.querySelector('footer')
+const footerObserver = new ResizeObserver(() => {
+  quote.style.setProperty('--footer-height', footer.offsetHeight + 'px')
+})
+footerObserver.observe(footer, { box: 'border-box' })
+
+// Only the first visit to Contacto opens the card. Later visits require footer entry.
+const quoteObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting || !quote.inert) continue
+    lastQuoteScroll = scrollY
+    lift = 0
+    quote.style.setProperty('--lift', 0)
+    quote.inert = false
+    quoteObserver.unobserve(contactHeading)
+  }
+})
+quoteObserver.observe(contactHeading)
+quoteObserver.observe(footer)
+quote.querySelector('button').onclick = () => { quote.inert = true }
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !dialog.open) quote.inert = true
+})
