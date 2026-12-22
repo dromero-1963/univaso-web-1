@@ -1,6 +1,8 @@
 # Analítica de RCU Taller
 
-La web funciona sin configurar Analytics. Si falta el identificador, no muestra el aviso ni carga la etiqueta de Google.
+El aviso se abre en la primera visita y recuerda la decisión durante 90 días en el navegador. Las elecciones antiguas sin fecha requieren confirmación. Si el almacenamiento está bloqueado, el aviso vuelve a aparecer al recargar.
+
+Al aceptar, el sitio carga una sola integración. Con `GA4_ID` válido usa GA4 directamente y omite Tag Manager. Sin ese ID usa el contenedor `GTM-TB3VQQSF`. En este último caso hay que publicar dentro del contenedor la etiqueta de Google para el flujo de GA4 y configurar los eventos personalizados de la lista inferior con sus parámetros de capa de datos. Verificá que el contenedor solo active analítica. Para evitar configurar eventos en GTM, seguí estos pasos.
 
 1. Creá una propiedad gratuita de Google Analytics 4 para RCU Taller, zona horaria Montevideo. Agregá un flujo web con la URL publicada y copiá el ID de medición que comienza por `G-`.
 2. En el repositorio del sitio, abrí Settings → Secrets and variables → Actions → Variables. Creá la **variable de repositorio** `GA4_ID` con ese ID público. No uses una clave privada. Ejecutá el workflow de Pages desde Actions o publicá los cambios en main.
@@ -15,4 +17,4 @@ En Exploraciones, filtrá por nombre de evento. `contact_click` lleva `channel` 
 
 Los usuarios son estimaciones limitadas por el consentimiento y los bloqueadores. GA4 no entrega una lista de IP. Compará los clics con las consultas efectivamente recibidas que anotás por mes en el taller. Las consultas pueden proceder de otras vías y no hay vinculación individual.
 
-Para desactivar la medición, eliminá la variable y volvé a publicar. Para probar la integración local ejecutá `node --test tests/analytics.test.cjs`.
+Para desactivar la medición, eliminá la variable y el atributo `data-gtm` del HTML y volvé a publicar. Para probar la integración local ejecutá `node --test tests/analytics.test.cjs`.

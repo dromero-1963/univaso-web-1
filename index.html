@@ -1,12 +1,6 @@
 ﻿<!doctype html>
 <html lang="es">
 <head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TB3VQQSF"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -18,7 +12,7 @@ try {
 </script>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
-<script src="analytics.js" data-ga4="" defer></script>
+<script src="analytics.js" data-ga4="" data-gtm="GTM-TB3VQQSF" defer></script>
 </head>
 <body class="bg-paper text-black">
 <header id="inicio">
@@ -114,13 +108,13 @@ try {
 <dialog class="m-auto bg-transparent"><button class="absolute right-2 top-2 rounded-full bg-paper size-11 cursor-pointer text-3xl" aria-label="Cerrar">×</button><img class="max-h-[85vh] max-w-[90vw] object-contain" alt=""></dialog>
 <div id="privacy" hidden>
   <button type="button" id="privacy-open">Privacidad y cookies</button>
-  <section id="consent" aria-labelledby="consent-title" hidden>
+  <dialog id="consent" aria-labelledby="consent-title">
     <h2 id="consent-title">Tu privacidad</h2>
     <p>Si aceptás, RCU Taller usará cookies de Google Analytics para estimar visitas, conocer su origen y contar clics en fotos y enlaces de contacto. Google procesa información del dispositivo y la IP para estimar tu ubicación. No medimos el contenido de llamadas ni mensajes.</p>
-    <p>Podés cambiar tu decisión en «Privacidad y cookies» al pie del sitio. Guardamos tu elección en este navegador. El mapa de Google funciona por separado.</p>
+    <p>Recordamos tu elección durante 90 días en este navegador. Podés cambiarla en «Privacidad y cookies» al pie del sitio. El mapa de Google funciona por separado.</p>
     <p><a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noopener noreferrer">Cómo usa Google los datos</a> · <a href="mailto:consultastallerrcu@gmail.com">Consultas de privacidad</a></p>
     <div><button type="button" data-choice="no">Rechazar analítica</button><button type="button" data-choice="yes">Aceptar analítica</button></div>
-  </section>
+  </dialog>
 </div>
 </body></html>
 
