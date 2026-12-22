@@ -12,6 +12,7 @@ try {
 </script>
 <link rel="stylesheet" href="style.css">
 <script src="app.js" defer></script>
+<script src="analytics.js" data-ga4="" defer></script>
 </head>
 <body class="bg-paper text-black">
 <header id="inicio">
@@ -79,7 +80,7 @@ try {
 </div></article></section>
 <section id="contacto" class="text-center">
 <div class="stars" aria-hidden="true">★</div><h2>Contacto</h2>
-<article><p><i>Roberto Univaso</i><br>Responsable del taller<br><b>095 753 901</b></p>
+<article><p><i>Roberto Univaso</i><br>Responsable del taller<br><b><a href="tel:+59895753901">095 753 901</a></b></p>
 <p class="label my-6">Calle 34, entre 39 y 60 · Pinamar, Uruguay</p>
 <a class="btn" href="mailto:consultastallerrcu@gmail.com">consultastallerrcu@gmail.com ↗</a></article>
 <div id="ubicacion">
@@ -105,6 +106,16 @@ try {
   <a class="telefono" href="tel:+59895753901">095 753 901</a>
 </aside>
 <dialog class="m-auto bg-transparent"><button class="absolute right-2 top-2 rounded-full bg-paper size-11 cursor-pointer text-3xl" aria-label="Cerrar">×</button><img class="max-h-[85vh] max-w-[90vw] object-contain" alt=""></dialog>
+<div id="privacy" hidden>
+  <button type="button" id="privacy-open">Privacidad y cookies</button>
+  <section id="consent" aria-labelledby="consent-title" hidden>
+    <h2 id="consent-title">Tu privacidad</h2>
+    <p>Si aceptás, RCU Taller usará cookies de Google Analytics para estimar visitas, conocer su origen y contar clics en fotos y enlaces de contacto. Google procesa información del dispositivo y la IP para estimar tu ubicación. No medimos el contenido de llamadas ni mensajes.</p>
+    <p>Podés cambiar tu decisión en «Privacidad y cookies» al pie del sitio. Guardamos tu elección en este navegador. El mapa de Google funciona por separado.</p>
+    <p><a href="https://policies.google.com/technologies/partner-sites?hl=es" target="_blank" rel="noopener noreferrer">Cómo usa Google los datos</a> · <a href="mailto:consultastallerrcu@gmail.com">Consultas de privacidad</a></p>
+    <div><button type="button" data-choice="no">Rechazar analítica</button><button type="button" data-choice="yes">Aceptar analítica</button></div>
+  </section>
+</div>
 </body></html>
 
 

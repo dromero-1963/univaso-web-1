@@ -34,24 +34,34 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Version CSS and JavaScript by commit
+        env:
+          GA4_ID: ${{ vars.GA4_ID }}
         run: |
           node <<'NODE'
           const fs = require('node:fs')
           const sha = process.env.GITHUB_SHA
           if (!sha) throw new Error('Missing GITHUB_SHA')
           let html = fs.readFileSync('index.html', 'utf8')
-          for (const file of ['style.css', 'app.js']) {
+          const id = (process.env.GA4_ID || '').trim()
+          if (id && !/^G-[A-Z0-9]+$/.test(id)) throw new Error('Revisar GA4_ID')
+          html = html.replace('data-ga4=""', 'data-ga4="' + id + '"')
+          for (const file of ['style.css', 'app.js', 'analytics.js']) {
             const ref = '"' + file + '"'
             if (!html.includes(ref)) throw new Error('Missing reference to ' + file)
             html = html.replaceAll(ref, '"' + file + '?v=' + sha + '"')
           }
-          fs.writeFileSync('index.html', html)
+          fs.mkdirSync('_site', { recursive: true })
+          fs.writeFileSync('_site/index.html', html)
+          for (const file of fs.readdirSync('.')) {
+            if (['app.js', 'analytics.js', 'style.css'].includes(file) || /(?:\.(?:jpg|jpeg|png|woff2)|-license\.txt)$/i.test(file)) {
+              fs.copyFileSync(file, '_site/' + file)
+            }
+          }
           NODE
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
